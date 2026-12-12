@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Prédisez la prochaine forme et confrontez votre intuition au hasard. Une expérience Karté avec tirages indépendants et bilan statistique.">
+  <title>Karté — Votre intuition à l’épreuve du hasard</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#experience">Aller à l’expérience</a>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Karté, accueil"><span class="brand-mark" aria-hidden="true">K<span>·</span></span><span class="brand-name">Karté<span class="brand-tag">LE LABORATOIRE</span></span></a>
+      <nav aria-label="Navigation principale"><span class="nav-active">L’expérience</span><button class="nav-button" id="method-open">Comprendre le test</button></nav>
+      <button class="history-button" id="history-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6M12 7v5l3 2"/></svg><span>Mes expériences</span><span class="history-count" id="history-count">0</span></button>
+    </header>
+
+    <main id="experience">
+      <section class="intro" aria-labelledby="page-title">
+        <div><p class="eyebrow"><span></span> L’INTUITION RENCONTRE LES PROBABILITÉS</p><h1 id="page-title">Vous aviez vu juste.<br><em>Ou c’était le hasard ?</em></h1><p class="intro-text">Une forme va être tirée. À vous de la prédire.<br>Votre intuition joue. Les statistiques font le reste.</p></div>
+        <div class="intro-art" aria-hidden="true"><svg viewBox="0 0 300 180"><circle class="orbit" cx="150" cy="90" r="77"/><ellipse class="orbit" cx="150" cy="90" rx="130" ry="48" transform="rotate(-22 150 90)"/><path class="art-triangle" d="m66 36 23 40H43Z"/><rect class="art-square" x="204" y="100" width="40" height="40" rx="3" transform="rotate(12 224 120)"/><circle class="art-circle" cx="161" cy="86" r="29"/><circle class="art-point" cx="226" cy="40" r="4"/><path class="art-spark" d="M103 130v14m-7-7h14"/></svg><span>UNE EXPÉRIENCE, PAS UNE CROYANCE.</span></div>
+      </section>
+
+      <div class="workspace">
+        <section class="settings panel" aria-labelledby="settings-title">
+          <div class="section-caption"><span class="tiny-icon" aria-hidden="true">⌘</span> VOTRE PROTOCOLE <span id="protocol-tag" class="tag">À DÉFINIR</span></div>
+          <h2 id="settings-title">Réglez l’expérience.</h2>
+          <form id="settings-form" novalidate>
+            <fieldset id="settings-fields">
+              <div class="field-heading"><label for="shape-count">Nombre de formes</label><output id="shape-count-value" for="shape-count">5</output></div>
+              <input id="shape-count" type="range" min="3" max="10" step="1" value="5" aria-describedby="shapes-help">
+              <div class="range-labels"><span>3 · plus accessible</span><span>10 · plus difficile</span></div>
+              <div class="shape-preview" id="shape-preview" aria-hidden="true"></div>
+              <p class="field-help" id="shapes-help">Chaque forme a exactement la même chance de sortir.</p>
+              <div class="field-heading trial-heading"><label for="trial-count">Nombre d’essais</label></div>
+              <div class="presets" role="group" aria-label="Nombre d’essais prédéfini"><button type="button" data-total="25">25</button><button type="button" data-total="50" class="selected" aria-pressed="true">50</button><button type="button" data-total="100">100</button><button type="button" data-total="250">250</button></div>
+              <div class="custom-input"><span>Votre série</span><input id="trial-count" type="number" min="1" max="10000" step="1" value="50" required aria-describedby="trials-help config-error"><span>essais</span></div>
+              <p class="field-help" id="trials-help">De 1 à 10 000. Une série plus longue permet une comparaison plus précise.</p>
+            </fieldset>
+            <p class="form-error" id="config-error" role="alert" hidden></p>
+            <div class="chance-note"><span class="chance-symbol" aria-hidden="true">1/<span id="chance-denom">5</span></span><p>Le hasard ferait en moyenne<br><strong id="chance-explainer">20 % de bonnes réponses.</strong></p></div>
+            <button type="submit" class="button primary" id="start-button"><span>Commencer l’expérience</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg></button>
+          </form>
+          <button class="button quiet" id="stop-button" hidden>Arrêter cette série</button>
+          <p class="protocol-foot" id="protocol-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paramètres fixés pendant la partie</p>
+        </section>
+
+        <section class="experiment panel" aria-labelledby="stage-heading">
+          <div class="stage-top"><span class="stage-label" id="stage-heading">LE PROCHAIN SYMBOLE</span><span class="stage-badge" id="stage-badge">À VOUS DE JOUER</span></div>
+          <div class="trial-progress"><span id="trial-label">Une intuition. Un choix.</span><span id="progress-label">0 / 50</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Avancement de l’expérience" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="progress"><div id="progress-fill"></div></div>
+          <div id="play-view">
+            <div class="reveal-area"><div class="card-shadow card-shadow-two"></div><div class="card-shadow card-shadow-one"></div><div class="mystery-card" id="mystery-card"><span id="card-content" class="question-mark" aria-hidden="true">?</span><span class="card-caption" id="card-caption">L’INCONNU</span></div><div class="reveal-ring" aria-hidden="true"></div></div>
+            <div class="stage-message" aria-live="polite" aria-atomic="true"><h2 id="stage-title">La suite, vous la connaissez ?</h2><p id="stage-description">Lancez l’expérience, puis choisissez votre forme.</p></div>
+            <div class="choices" id="choices" role="group" aria-label="Votre prédiction"></div>
+            <div class="stage-action"><button class="button confirm" id="confirm-button" disabled>Confirmer ma prédiction</button><button class="button confirm" id="next-button" hidden>Essai suivant</button><span class="keyboard-hint" id="keyboard-hint">Un choix. Puis le tirage.</span></div>
+          </div>
+          <div class="results" id="results-view" hidden></div>
+          <div class="stage-bottom"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c6 0 4 10 10 10h3M17 14l3 3-3 3M4 17h3c2 0 3-2 4-4m2-2c1-2 2-4 4-4h3m-3-3 3 3-3 3"/></svg>Tirages indépendants</span><span>Généré après votre choix</span></div>
+        </section>
+      </div>
+
+      <section class="metrics" aria-label="Suivi de l’expérience">
+        <div class="metric"><div class="metric-label">VOTRE RÉUSSITE <span class="metric-dot blue"></span></div><div><strong id="metric-rate">—</strong><span id="metric-hits">En attente de votre premier essai</span></div></div>
+        <div class="metric"><div class="metric-label">LE HASARD ATTENDU <span class="metric-dot gray"></span></div><div><strong id="metric-chance">20 <small>%</small></strong><span id="metric-expected">Soit 10 réponses justes sur 50</span></div></div>
+        <div class="metric"><div class="metric-label">VOTRE PROGRESSION</div><div><strong id="metric-progress">0 <small>/ 50</small></strong><span id="metric-status">Le résultat se lit à la fin de la série</span></div></div>
+      </section>
+
+      <section class="principles" aria-label="Les principes de l’expérience"><div><span class="principle-symbol" aria-hidden="true">↻</span><p><strong>Le hasard n’a pas de mémoire.</strong>Une même forme peut sortir plusieurs fois.</p></div><div><span class="principle-symbol" aria-hidden="true">≈</span><p><strong>Une série, pas un verdict.</strong>Un score élevé ne démontre pas un don.</p></div><button id="method-bottom">Lire la méthode</button></section>
+    </main>
+    <footer><span><strong>Karté.</strong> Gardez l’esprit critique.</span><span>Vos expériences restent dans ce navigateur.</span></footer>
+  </div>
+
+  <dialog id="method-dialog" aria-labelledby="method-title"><div class="dialog-header"><p class="eyebrow">LES RÈGLES DU JEU</p><button class="icon-button" data-close aria-label="Fermer">×</button></div><h2 id="method-title">De l’intuition aux chiffres.</h2><div class="method-body"><h3>Un protocole fixé avant de jouer</h3><p>Choisissez de 3 à 10 formes et de 1 à 10 000 essais. Chaque prédiction est confirmée avant le tirage. Les paramètres restent fixes jusqu’à la fin. Une série arrêtée est marquée incomplète et n’a pas de conclusion statistique.</p><h3>Un tirage indépendant et équitable</h3><p>Chaque forme a une probabilité de 1 / nombre de formes. Le tirage utilise <code>crypto.getRandomValues</code> et un échantillonnage par rejet pour éviter le biais de modulo. Les répétitions sont normales. Aucun résultat n’est préparé avant la confirmation.</p><h3>Que mesure la valeur p ?</h3><p>Le bilan utilise un test binomial exact unilatéral : si vous jouiez au hasard, quelle serait la probabilité d’obtenir au moins autant de bonnes réponses sur cette série ? Une valeur p inférieure à 5 % est qualifiée de résultat inhabituel selon ce modèle.</p><p>Ce n’est ni la probabilité que vous ayez un don, ni celle que le hasard soit « faux ». L’intervalle de Wilson à 95 % indique l’incertitude autour de votre taux de réussite.</p><h3>Pourquoi attendre la fin ?</h3><p>Arrêter au meilleur score ou recommencer jusqu’à obtenir un « succès » fausse l’interprétation du seuil de 5 %. Les scores en cours sont descriptifs ; le test est calculé uniquement au nombre d’essais annoncé. La courbe finale décrit la série, sans constituer un test à chaque point.</p><h3>Ce que cette expérience permet de dire</h3><p>Elle compare des prédictions à un modèle de hasard. Un score ordinaire ne réfute pas tout phénomène possible. Un score rare ne prouve pas la voyance : il appelle une réplication indépendante et un protocole contrôlé. Cette application fonctionne dans votre navigateur, sans contrôle externe ni protection contre la modification du code.</p><h3>Vos données</h3><p>Les 20 dernières séries terminées ou interrompues sont conservées localement, sans compte ni transmission à un serveur. Vous pouvez les exporter ou les effacer dans « Mes expériences ». Le stockage peut être indisponible en navigation privée.</p></div><button class="button primary" data-close>J’ai compris</button></dialog>
+  <dialog id="history-dialog" aria-labelledby="history-title"><div class="dialog-header"><p class="eyebrow">VOTRE CARNET D’EXPÉRIENCES</p><button class="icon-button" data-close aria-label="Fermer">×</button></div><h2 id="history-title">Chaque série compte.</h2><p class="dialog-intro">Les 20 dernières expériences de ce navigateur, y compris les séries arrêtées.</p><div id="history-list"></div><p id="storage-note" class="field-help"></p><button class="button quiet danger" id="clear-history">Effacer l’historique</button></dialog>
+  <dialog id="stop-dialog" aria-labelledby="stop-title"><div class="dialog-header"><p class="eyebrow">SÉRIE EN COURS</p><button class="icon-button" data-close aria-label="Fermer">×</button></div><h2 id="stop-title">Arrêter l’expérience ?</h2><p class="dialog-intro">Les essais réalisés seront conservés. Une série incomplète permet de consulter son score, mais pas de conclure avec le test statistique prévu.</p><div class="dialog-actions"><button class="button primary" data-close>Continuer la série</button><button class="button quiet danger" id="stop-confirm">Arrêter la série</button></div></dialog>
+  <noscript><div class="noscript">Activez JavaScript pour réaliser cette expérience.</div></noscript>
+</body>
+</html>
