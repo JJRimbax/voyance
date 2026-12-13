@@ -62,6 +62,18 @@ Après une modification dans `dist/`, exécuter `npm run build` pour mettre à j
 
 Le site est purement statique. Servir le répertoire `dist/` sur un hébergeur statique, ou le fichier `index.html` autonome à la racine.
 
+### Vercel
+
+Importer le dépôt `JJRimbax/voyance` dans Vercel. Le fichier `vercel.json` fixe le framework à **Other**, la commande de construction à `npm run build` et le dossier publié à **dist**. Aucun secret ni variable d’environnement n’est nécessaire. Une fois le dépôt relié, les changements de `main` pourront être déployés automatiquement.
+
+Avec Vercel CLI et un compte déjà connecté :
+
+```sh
+vercel --prod --yes
+```
+
+### GitHub Pages
+
 Pour GitHub Pages : dans les paramètres du dépôt, ouvrir **Pages**, sélectionner **Deploy from a branch**, puis la branche **main** et le dossier **/ (root)**. L’adresse prévue est `https://jjrimbax.github.io/voyance/`. Cette adresse ne fonctionne qu’une fois GitHub Pages activé et le déploiement terminé.
 
 Le dossier `.openai/` contient la configuration d’une publication Sites privée préparée séparément ; l’existence de ce fichier ne signifie pas que le site est en ligne.
